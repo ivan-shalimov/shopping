@@ -6,7 +6,7 @@ steps:
   - name: build-and-push
     image: woodpeckerci/plugin-kaniko
     settings:
-      context: hello-world
+      dockerfile: hello-world/Dockerfile
       registry: registry.container-registry.svc.cluster.local:5000
       repo: registry.container-registry.svc.cluster.local:5000/hello-world
       tags:
