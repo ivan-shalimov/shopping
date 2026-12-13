@@ -7,7 +7,7 @@ steps:
     image: woodpeckerci/plugin-kaniko
     settings:
       dockerfile: hello-world/Dockerfile.prod
-      context: hello-world
+      context: .
       registry: registry.container-registry.svc.cluster.local:5000
       repo: registry.container-registry.svc.cluster.local:5000/hello-world
       tags:
