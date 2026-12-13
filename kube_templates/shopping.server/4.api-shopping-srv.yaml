@@ -7,6 +7,8 @@ spec:
   selector:
     app: api-shopping
   type: LoadBalancer
+  annotations: 
+    metallb.universe.tf/allow-shared-ip: "shared-web"
   ports:
   - port: 9092
     targetPort: 8080
