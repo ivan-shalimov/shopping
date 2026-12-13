@@ -3,13 +3,13 @@ when:
     branch: feature/woodpecker-ci
 
 steps:
-  - name: build
-    image: debian
-    commands:
-      - echo "This is the build step"
-      - echo "some-data" > some-file.txt
-  - name: a-test-step
-    image: alpine
-    commands:
-      - echo "Testing ..."
-      - cat some-file.txt
+  - name: build-and-push
+    image: woodpeckerci/plugin-kaniko
+    settings:
+      dockerfile: hello-world/Dockerfile.prod
+      context: hello-world
+      registry: registry.container-registry.svc.cluster.local:5000
+      repo: registry.container-registry.svc.cluster.local:5000/hello-world
+      tags:
+        - latest
+      insecure: true
