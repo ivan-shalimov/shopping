@@ -3,6 +3,17 @@ when:
     branch: feature/woodpecker-ci
 
 steps:
+  - name: build-and-push-api
+    image: woodpeckerci/plugin-kaniko
+    settings:
+      context: .
+      dockerfile: Shopping/Server/Dockerfile
+      registry: registry.container-registry.svc.cluster.local:5000
+      repo: shopping.server
+      tags:
+        - ${CI_COMMIT_SHA}
+      insecure: true
+
   - name: build-and-push-ui
     image: woodpeckerci/plugin-kaniko
     settings:

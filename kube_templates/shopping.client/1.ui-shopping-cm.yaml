@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ui-shopping-cm
+  namespace: $KUBE_NAMESPACE
+data:
+  environment: Production
+  api: ${APP_API_URL}

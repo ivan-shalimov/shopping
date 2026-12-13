@@ -1,0 +1,40 @@
+when:
+  - event: manual
+    branch: feature/woodpecker-ci
+
+variables:
+  - &env_vars
+    TEMPLATE_DIR: kube_templates
+    APP: shopping.client
+    APP_API_URL: http://192.168.0.200:9092
+    KUBE_NAMESPACE: main
+    ARTIFACTS_DIR: kube_manifests
+    REGISTRY_URL: registry.container-registry.svc.cluster.local:5000
+
+steps:
+  - name: run-script
+    image: bash:5
+    environment:
+      <<: *env_vars
+      
+    commands:
+      - |
+        for open_file in ${TEMPLATE_DIR}/${APP}/*; do
+        [[ ! -f "$open_file" ]] && continue
+    
+        FILE_NAME=$(basename "$open_file")
+        echo "  Processing: $FILE_NAME"
+        envsubst < "${TEMPLATE_DIR}/${APP}/$FILE_NAME" > "$ARTIFACTS_DIR/${APP}/$FILE_NAME"
+        cat "$ARTIFACTS_DIR/${APP}/$FILE_NAME"
+        done
+
+  # - name: build-and-push-ui
+  #   image: woodpeckerci/plugin-kaniko
+  #   settings:
+  #     context: .
+  #     dockerfile: Shopping/Client/Dockerfile
+  #     registry: registry.container-registry.svc.cluster.local:5000
+  #     repo: shopping.client
+  #     tags:
+  #       - ${CI_COMMIT_SHA}
+  #     insecure: true
