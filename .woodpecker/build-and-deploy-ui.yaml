@@ -22,13 +22,27 @@ steps:
       - |
         set -e
         echo "TEMPLATE_DIR/APP is: $TEMPLATE_DIR/$APP"
+
+        # Check if artifacts directory exists
+        if [[ ! -d "$ARTIFACTS_DIR" ]]; then
+            mkdir -p "$ARTIFACTS_DIR"
+            echo "Created artifacts directory: $ARTIFACTS_DIR"
+        fi
+
+        # Check if artifacts/$APP directory exists
+        if [[ ! -d "$ARTIFACTS_DIR/$APP" ]]; then
+            mkdir -p "$ARTIFACTS_DIR/$APP"
+            echo "Created artifacts directory: $ARTIFACTS_DIR/$APP"
+        fi
+
+
         for open_file in $TEMPLATE_DIR/$APP/*; do
-        [[ ! -f "$open_file" ]] && continue
+          [[ ! -f "$open_file" ]] && continue
     
-        FILE_NAME=$(basename "$open_file")
-        echo "  Processing: $FILE_NAME"
-        envsubst < "$TEMPLATE_DIR/$APP/$FILE_NAME" > "$ARTIFACTS_DIR/$APP/$FILE_NAME"
-        cat "$ARTIFACTS_DIR/$APP/$FILE_NAME"
+          FILE_NAME=$(basename "$open_file")
+          echo "  Processing: $FILE_NAME"
+          envsubst < "$TEMPLATE_DIR/$APP/$FILE_NAME" > "$ARTIFACTS_DIR/$APP/$FILE_NAME"
+          cat "$ARTIFACTS_DIR/$APP/$FILE_NAME"
         done
 
   # - name: build-and-push-ui
