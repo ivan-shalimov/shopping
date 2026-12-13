@@ -1,6 +1,6 @@
 when:
   - event: manual
-    branch: main
+    branch: feature/woodpecker-ci
 
 steps:
   - name: build
