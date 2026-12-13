@@ -1,6 +1,3 @@
-when:
-  - event: manual
-    branch: feature/woodpecker-ci
 
 variables:
   - &env_vars
@@ -10,9 +7,13 @@ variables:
     KUBE_NAMESPACE: main
     ARTIFACTS_DIR: kube_manifests
     REGISTRY_URL: registry.container-registry.svc.cluster.local:5000
+    
+when:
+  - event: manual
+    branch: feature/woodpecker-ci
 
 steps:
-  - name: run-script
+  - name: build-manifests
     image: alpine
     environment:
       <<: *env_vars
@@ -20,7 +21,7 @@ steps:
       - apk add --no-cache gettext
       - |
         set -e
-        echo "Looking in: ${TEMPLATE_DIR}/${APP}"
+        echo "TEMPLATE_DIR/APP is: ${TEMPLATE_DIR}/${APP}"
         for open_file in ${TEMPLATE_DIR}/${APP}/*; do
         [[ ! -f "$open_file" ]] && continue
     
