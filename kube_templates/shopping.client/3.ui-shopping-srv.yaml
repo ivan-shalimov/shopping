@@ -3,12 +3,12 @@ kind: Service
 metadata:
   name: ui-shopping-srv
   namespace: $KUBE_NAMESPACE
+  annotations:
+    metallb.io/allow-shared-ip: "shared-web"
 spec:
   selector:
     app: ui-shopping
   type: LoadBalancer
-  annotations: 
-    metallb.universe.tf/allow-shared-ip: "shared-web"
   ports:
   - port: 9091
     targetPort: 80
