@@ -13,12 +13,14 @@ variables:
 
 steps:
   - name: run-script
-    image: bash:5
+    image: alpine
     environment:
       <<: *env_vars
-      
     commands:
+      - apk add --no-cache gettext
       - |
+        set -e
+        echo "Looking in: ${TEMPLATE_DIR}/${APP}"
         for open_file in ${TEMPLATE_DIR}/${APP}/*; do
         [[ ! -f "$open_file" ]] && continue
     
