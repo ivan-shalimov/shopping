@@ -51,9 +51,9 @@ steps:
       context: .
       dockerfile: Shopping/Client/Dockerfile
       registry: registry.container-registry.svc.cluster.local:5000
-      repo: shopping.client
+      repo: $APP
       tags:
-        - ${CI_COMMIT_SHA}
+        - ${CI_COMMIT_SHA:0:8}
       insecure: true
 
   - name: deploy-microk8s

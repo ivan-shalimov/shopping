@@ -3,12 +3,12 @@ kind: Service
 metadata:
   name: api-shopping-srv
   namespace: $NAMESPACE
+  annotations:
+    metallb.io/allow-shared-ip: "shared-web"
 spec:
   selector:
     app: api-shopping
   type: LoadBalancer
-  annotations: 
-    metallb.universe.tf/allow-shared-ip: "shared-web"
   ports:
   - port: 9092
     targetPort: 8080

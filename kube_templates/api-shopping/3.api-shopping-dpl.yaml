@@ -16,7 +16,7 @@ spec:
         - name: ghcr-secret
       containers:
       - name: api-shopping
-        image: ghcr.io/ivan-shalimov/shopping.server:$COMMIT_SHA
+        image: localhost:32000/api-shopping:${CI_COMMIT_SHA:0:8}
         resources:
           requests:
             memory: "100Mi"
