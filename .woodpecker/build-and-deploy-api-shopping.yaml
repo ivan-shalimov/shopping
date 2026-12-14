@@ -53,7 +53,7 @@ steps:
       registry: registry.container-registry.svc.cluster.local:5000
       repo: ${APP}
       tags:
-        - ${CI_COMMIT_SHA:0:8}
+        - ${CI_COMMIT_SHA}
       insecure: true
       backend_options:
         kubernetes:

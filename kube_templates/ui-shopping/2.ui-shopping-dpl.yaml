@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
       - name: ui-shopping
-        image: localhost:32000/ui-shopping:${CI_COMMIT_SHA:0:8}
+        image: localhost:32000/ui-shopping:${CI_COMMIT_SHA}
         resources:
           requests:
             memory: "64Mi"
