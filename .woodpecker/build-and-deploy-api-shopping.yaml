@@ -54,6 +54,15 @@ steps:
       tags:
         - ${CI_COMMIT_SHA:0:8}
       insecure: true
+      backend_options:
+        kubernetes:
+          resources:
+            requests:
+              memory: 600Mi
+              cpu: 500m
+            limits:
+              memory: 1400Mi
+              cpu: 1000m
 
   - name: deploy-microk8s
     image: bitnami/kubectl
