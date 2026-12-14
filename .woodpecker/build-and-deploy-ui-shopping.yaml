@@ -2,7 +2,7 @@
 variables:
   - &env_vars
     TEMPLATE_DIR: kube_templates
-    APP: shopping.client
+    APP: ui-shopping
     APP_API_URL: http://192.168.0.200:9092
     KUBE_NAMESPACE: main
     ARTIFACTS_DIR: kube_manifests
