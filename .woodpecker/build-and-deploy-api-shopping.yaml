@@ -49,7 +49,7 @@ steps:
     image: woodpeckerci/plugin-kaniko
     settings:
       context: .
-      dockerfile: Shopping/Client/Dockerfile
+      dockerfile: Shopping/Server/Dockerfile
       registry: registry.container-registry.svc.cluster.local:5000
       repo: api-shopping
       tags:
