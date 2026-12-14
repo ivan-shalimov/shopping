@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: ui-shopping-dpl
-  namespace: $NAMESPACE
+  namespace: $KUBE_NAMESPACE
 spec:
   selector:
     matchLabels:
@@ -12,11 +12,9 @@ spec:
       labels:
         app: ui-shopping
     spec:
-      imagePullSecrets:
-        - name: ghcr-secret
       containers:
       - name: ui-shopping
-        image: ghcr.io/ivan-shalimov/shopping.client:${COMMIT_SHA}
+        image: localhost:32000/ui-shopping:${CI_COMMIT_SHA}
         resources:
           requests:
             memory: "64Mi"

@@ -4,7 +4,7 @@
 # Uses OpenSSL with AES-256-CBC encryption
 
 SSH_KEY_PATH="$HOME/.ssh/id_ed25519_git_data"
-SECRETS_DIR="$(dirname "$0")"
+ROOT_DIR="$(dirname "$1")/kube_templates"
 
 # Check if openssl is available
 if ! command -v openssl &> /dev/null; then
@@ -19,7 +19,7 @@ if [[ ! -f "$SSH_KEY_PATH" ]]; then
 fi
 
 echo "Using SSH key: $SSH_KEY_PATH"
-echo "Secrets directory: $SECRETS_DIR"
+echo "Root directory: $ROOT_DIR"
 echo ""
 
 # Generate encryption key from SSH private key
@@ -33,12 +33,15 @@ fi
 
 # Find and encrypt all *.open files
 count=0
-for open_file in "$SECRETS_DIR"/*.open; do
+
+shopt -s globstar  # Enables recursive ** globbing
+
+for open_file in "$ROOT_DIR"/**/*scrt.yaml; do
     # Skip if no .open files found
     [[ ! -f "$open_file" ]] && continue
     
-    # Get the target filename (remove .open extension)
-    target_file="${open_file%.open}"
+    # Get the target filename (add .encrypted extension)
+    target_file="${open_file}.encrypted"
     
     echo "Encrypting: $(basename "$open_file") -> $(basename "$target_file")"
     
@@ -56,7 +59,7 @@ for open_file in "$SECRETS_DIR"/*.open; do
 done
 
 if [[ $count -eq 0 ]]; then
-    echo "No *.open files found in $SECRETS_DIR"
+    echo "No *.open files found in $ROOT_DIR"
 else
     echo ""
     echo "Successfully encrypted $count file(s)"

@@ -1,0 +1,79 @@
+
+variables:
+  - &env_vars
+    TEMPLATE_DIR: kube_templates
+    APP: api-shopping
+    KUBE_NAMESPACE: main
+    ARTIFACTS_DIR: kube_manifests
+    REGISTRY_URL: registry.container-registry.svc.cluster.local:5000
+    CI_COMMIT_SHA: ${CI_COMMIT_SHA}
+
+when:
+  - event: manual
+    branch: feature/woodpecker-ci
+
+steps:
+  - name: build-manifests
+    image: alpine
+    environment:
+      <<: *env_vars
+    commands:
+      - apk add --no-cache gettext
+      - |
+        set -e
+        echo "TEMPLATE_DIR/APP is: $TEMPLATE_DIR/$APP"
+
+        # Check if artifacts directory exists
+        if [[ ! -d "$ARTIFACTS_DIR" ]]; then
+            mkdir -p "$ARTIFACTS_DIR"
+            echo "Created artifacts directory: $ARTIFACTS_DIR"
+        fi
+
+        # Check if artifacts/$APP directory exists
+        if [[ ! -d "$ARTIFACTS_DIR/$APP" ]]; then
+            mkdir -p "$ARTIFACTS_DIR/$APP"
+            echo "Created artifacts directory: $ARTIFACTS_DIR/$APP"
+        fi
+
+
+        for open_file in $TEMPLATE_DIR/$APP/*; do
+          [[ ! -f "$open_file" ]] && continue
+    
+          FILE_NAME=$(basename "$open_file")
+          echo "  Processing: $FILE_NAME"
+          envsubst < "$TEMPLATE_DIR/$APP/$FILE_NAME" > "$ARTIFACTS_DIR/$APP/$FILE_NAME"
+          cat "$ARTIFACTS_DIR/$APP/$FILE_NAME"
+        done
+
+  - name: build-and-push
+    image: woodpeckerci/plugin-kaniko
+    settings:
+      context: .
+      dockerfile: Shopping/Server/Dockerfile
+      registry: registry.container-registry.svc.cluster.local:5000
+      repo: api-shopping
+      tags:
+        - ${CI_COMMIT_SHA}
+      insecure: true
+      backend_options:
+        kubernetes:
+          resources:
+            requests:
+              memory: 600Mi
+              cpu: 500m
+            limits:
+              memory: 1400Mi
+              cpu: 750m
+
+  - name: deploy-microk8s
+    image: bitnami/kubectl
+    environment: *env_vars
+    depends_on:
+      - build-and-push
+      - build-manifests
+    commands:
+      - |
+        set -eu
+        echo "Applying manifests from $ARTIFACTS_DIR/$APP..."
+        kubectl apply -f "$ARTIFACTS_DIR/$APP/"
+        kubectl rollout status deployment/"$APP"-dpl -n $KUBE_NAMESPACE --timeout=120s

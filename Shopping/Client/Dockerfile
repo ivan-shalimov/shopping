@@ -18,6 +18,6 @@ WORKDIR /usr/share/nginx/html
 
 COPY --from=publish /app/publish/wwwroot .
 COPY ./Shopping/Client/nginx.conf /etc/nginx/nginx.conf
-COPY ./Shopping/Client/21-envsubst-on-appsettings-templates.sh /docker-entrypoint.d
+COPY --chmod=755 ./Shopping/Client/21-envsubst-on-appsettings-templates.sh /docker-entrypoint.d
 
 EXPOSE 80

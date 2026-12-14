@@ -4,7 +4,7 @@
 # Uses OpenSSL with AES-256-CBC decryption
 
 SSH_KEY_PATH="$HOME/.ssh/id_ed25519_git_data"
-SECRETS_DIR="$(dirname "$0")"
+ROOT_DIR="$(dirname "$1")/kube_templates"
 
 # Check if openssl is available
 if ! command -v openssl &> /dev/null; then
@@ -19,7 +19,7 @@ if [[ ! -f "$SSH_KEY_PATH" ]]; then
 fi
 
 echo "Using SSH key: $SSH_KEY_PATH"
-echo "Secrets directory: $SECRETS_DIR"
+echo "Secrets directory: $ROOT_DIR"
 echo ""
 
 # Generate encryption key from SSH private key (same as encrypt script)
@@ -32,15 +32,17 @@ fi
 
 # Find all files that don't have .open extension and try to decrypt them
 count=0
-for encrypted_file in "$SECRETS_DIR"/*; do
+shopt -s globstar  # Enables recursive ** globbing
+
+for encrypted_file in "$ROOT_DIR"/**/*scrt.yaml.encrypted; do
     # Skip directories and files that already have .open extension
     [[ ! -f "$encrypted_file" ]] && continue
     [[ "$encrypted_file" == *.open ]] && continue
     [[ "$encrypted_file" == *.sh ]] && continue  # Skip shell scripts
     
-    # Get the target filename (add .open extension)
-    target_file="${encrypted_file}.open"
-    
+    # Get the target filename (remove .encrypted extension)
+    target_file="${encrypted_file%.encrypted}"
+
     echo "Decrypting: $(basename "$encrypted_file") -> $(basename "$target_file")"
     
     # Try to decrypt using OpenSSL AES-256-CBC with PBKDF2
@@ -68,7 +70,7 @@ for encrypted_file in "$SECRETS_DIR"/*; do
 done
 
 if [[ $count -eq 0 ]]; then
-    echo "No encrypted files found or decrypted in $SECRETS_DIR"
+    echo "No encrypted files found or decrypted in $ROOT_DIR"
 else
     echo ""
     echo "Successfully decrypted $count file(s)"
