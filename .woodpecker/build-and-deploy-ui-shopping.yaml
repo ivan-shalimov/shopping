@@ -51,7 +51,7 @@ steps:
       context: .
       dockerfile: Shopping/Client/Dockerfile
       registry: registry.container-registry.svc.cluster.local:5000
-      repo: $APP
+      repo: ${APP}
       tags:
         - ${CI_COMMIT_SHA:0:8}
       insecure: true
