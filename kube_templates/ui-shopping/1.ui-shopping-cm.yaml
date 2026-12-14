@@ -5,4 +5,4 @@ metadata:
   namespace: $KUBE_NAMESPACE
 data:
   environment: Production
-  api: ${APP_API_URL}
+  api: $APP_API_URL
