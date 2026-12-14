@@ -331,3 +331,4 @@ Terraform/.terraform
 Terraform/terraform.tfstate
 Terraform/terraform.tfstate.backup
 .secrets/*.open
+*scrt.yaml
