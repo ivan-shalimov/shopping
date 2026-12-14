@@ -76,4 +76,4 @@ steps:
         set -eu
         echo "Applying manifests from $ARTIFACTS_DIR/$APP..."
         kubectl apply -f "$ARTIFACTS_DIR/$APP/"
-        kubectl rollout status deployment/"$APP" -n $KUBE_NAMESPACE --timeout=120s
+        kubectl rollout status deployment/"$APP"-dpl -n $KUBE_NAMESPACE --timeout=120s
