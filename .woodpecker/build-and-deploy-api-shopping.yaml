@@ -51,7 +51,7 @@ steps:
       context: .
       dockerfile: Shopping/Client/Dockerfile
       registry: registry.container-registry.svc.cluster.local:5000
-      repo: ${APP}
+      repo: api-shopping
       tags:
         - ${CI_COMMIT_SHA}
       insecure: true
@@ -76,4 +76,4 @@ steps:
         set -eu
         echo "Applying manifests from $ARTIFACTS_DIR/$APP..."
         kubectl apply -f "$ARTIFACTS_DIR/$APP/"
-        kubectl rollout status deployment/"$APP" --timeout=120s
+        kubectl rollout status deployment/"$APP" -n $KUBE_NAMESPACE --timeout=120s
