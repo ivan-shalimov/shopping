@@ -3,14 +3,13 @@ variables:
   - &env_vars
     TEMPLATE_DIR: kube_templates
     APP: ui-shopping
-    APP_API_URL: http://192.168.0.200:9092
+    APP_API_URL: http://192.168.0.100:9092
     KUBE_NAMESPACE: main
     ARTIFACTS_DIR: kube_manifests
     REGISTRY_URL: registry.container-registry.svc.cluster.local:5000
 
 when:
   - event: manual
-    branch: feature/woodpecker-ci
 
 steps:
   - name: build-manifests
