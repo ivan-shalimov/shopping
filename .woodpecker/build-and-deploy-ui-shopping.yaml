@@ -10,7 +10,6 @@ variables:
 
 when:
   - event: manual
-    branch: feature/woodpecker-ci
 
 steps:
   - name: build-manifests
